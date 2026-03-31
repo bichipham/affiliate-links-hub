@@ -1,4 +1,4 @@
-import type { AffiliateItem, ClickEventPayload } from "./types";
+import type { AffiliateItem, ClickEventPayload } from "@/lib/types";
 
 declare global {
 	interface Window {

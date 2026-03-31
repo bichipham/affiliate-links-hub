@@ -1,4 +1,4 @@
-import type { ClickEventPayload } from "../../../lib/types";
+import type { ClickEventPayload } from "@/lib/types";
 
 function hasRequiredFields(body: Partial<ClickEventPayload>): body is ClickEventPayload {
   return Boolean(

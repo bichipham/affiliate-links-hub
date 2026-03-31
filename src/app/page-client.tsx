@@ -1,8 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import AffiliateCard from "../components/affiliate-card";
-import type { AffiliateItem, PlatformFilter } from "../lib/types";
+import AffiliateCard from "@/components/affiliate-card";
+import type { AffiliateItem, PlatformFilter } from "@/lib/types";
 
 type PageClientProps = {
   initialItems: AffiliateItem[];
@@ -31,26 +31,26 @@ export default function PageClient({ initialItems }: PageClientProps) {
 
   return (
     <section className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-8 sm:px-6 lg:px-8">
-      <div className="rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
+      <div className="rounded-xl border border-[#f5cfc5] bg-white p-4 shadow-sm">
         <div className="grid gap-3 sm:grid-cols-[1fr_180px]">
           <label className="flex flex-col gap-1">
-            <span className="text-sm font-medium">Search</span>
+            <span className="text-sm font-medium">Tìm kiếm</span>
             <input
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search title, category, description, coupon..."
-              className="rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm outline-none focus:border-zinc-500 dark:border-zinc-700 dark:bg-zinc-950"
+              placeholder="Tìm theo tên, mô tả, coupon..."
+              className="rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm outline-none focus:border-[#ee4d2d]"
             />
           </label>
 
           <label className="flex flex-col gap-1">
-            <span className="text-sm font-medium">Platform</span>
+            <span className="text-sm font-medium">Nền tảng</span>
             <select
               value={platform}
               onChange={(event) => setPlatform(event.target.value as PlatformFilter)}
-              className="rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm outline-none focus:border-zinc-500 dark:border-zinc-700 dark:bg-zinc-950"
+              className="rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm outline-none focus:border-[#ee4d2d]"
             >
-              <option value="all">All</option>
+              <option value="all">Tất cả</option>
               <option value="tiktok">TikTok Shop</option>
               <option value="shopee">Shopee</option>
             </select>
@@ -65,7 +65,7 @@ export default function PageClient({ initialItems }: PageClientProps) {
           ))}
         </div>
       ) : (
-        <div className="rounded-xl border border-dashed border-zinc-300 bg-white p-8 text-center text-sm text-zinc-600 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300">
+        <div className="rounded-xl border border-dashed border-zinc-300 bg-white p-8 text-center text-sm text-zinc-600">
           No items match your search/filter.
         </div>
       )}

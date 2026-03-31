@@ -1,5 +1,5 @@
 import PageClient from "./page-client";
-import { loadAffiliateItemsFromSheet } from "../lib/sheet";
+import { loadAffiliateItemsFromSheet } from "@/lib/sheet";
 
 export const revalidate = 300;
 
@@ -22,12 +22,12 @@ export default async function HomePage() {
 
   if (!data.ok) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-zinc-50 px-4 dark:bg-black">
-        <div className="w-full max-w-lg rounded-xl border border-red-200 bg-white p-6 text-center dark:border-red-900 dark:bg-zinc-900">
-          <h1 className="text-xl font-semibold text-red-700 dark:text-red-300">
+      <main className="flex min-h-screen items-center justify-center bg-white px-4">
+        <div className="w-full max-w-lg rounded-xl border border-red-200 bg-white p-6 text-center">
+          <h1 className="text-xl font-semibold text-red-700">
             Failed to load affiliate data
           </h1>
-          <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-300">
+          <p className="mt-2 text-sm text-zinc-600">
             Check GOOGLE_SHEET_CSV_URL and verify the sheet is published as CSV.
           </p>
         </div>
@@ -38,17 +38,17 @@ export default async function HomePage() {
   const { items, diagnostics } = data;
  
   return (
-    <main className="min-h-screen bg-zinc-50 dark:bg-black">
+    <main className="min-h-screen bg-white">
       <header className="mx-auto w-full max-w-6xl px-4 pt-10 sm:px-6 lg:px-8">
-        <h1 className="text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
-          Affiliate Links Hub
+        <h1 className="text-3xl font-bold tracking-tight text-[#ee4d2d]">
+          Deal rẻ mỗi ngày
         </h1>
-        <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-300">
+        <p className="mt-2 text-sm text-zinc-600">
           Discover offers from TikTok Shop and Shopee.
         </p>
-        <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+        {/* <p className="mt-1 text-xs text-zinc-500">
           Loaded {items.length} valid items from {diagnostics.totalRows} rows.
-        </p>
+        </p> */}
       </header>
 
       <PageClient initialItems={items} />
